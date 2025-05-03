@@ -1,9 +1,9 @@
 An application is much more than a collection of complex SQL queries — although that is the unfortunate reality for most applications today.
 
-The most important part of an application is the scaffolding - the login page, home page, menu items, etc. — everything that takes the user to where she wants to go. Rendering this can get painfully slow because it has devolved into a complex SQL query behind the scenes, which evaluates what areas the user can access. The performance of this SQL query gets worse over time as users and features are added.
+The most important part of an application is the scaffolding - the login page, home page, menu items, etc. — everything that takes the user to where she wants to go. Rendering this can get painfully slow because it has devolved into a complex SQL query behind the scenes, which evaluates what areas the user can access. This SQL query's performance worsens over time as users and features are added.
 
 No matter how complex your security logic is, it is very easy to evaluate it when everything you need is stored in the cache. The performance and scalability benefits of using the cache instead of the database cannot be understated. 
 
 This is why we cache that data and evaluate all of that using Redis for our management portal: [https://transparent.azurewebsites.net](https://transparent.azurewebsites.net)
 
-When all the pages in your application run very fast off the cache except the few pages that run complex SQL queries or reports, the end user is much more 
+When all the pages in your application run at hyper-speed off the cache except the few pages that run complex SQL queries or reports, your database has that much more capacity to serve the few pages that do hit it, and users are much more understanding that only requesting something which aught to take some time, takes time to return results.
