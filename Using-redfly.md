@@ -1,6 +1,4 @@
-Obviously, this is NOT a replacement for complex SQL queries OR reports. 
-
-But an application is much more than a collection of complex SQL queries — although that is the unfortunate reality for most applications today, especially those used within companies.
+An application is much more than a collection of complex SQL queries — although that is the unfortunate reality for most applications today, especially those used within companies.
 
 This is why we spent many years building enterprise applications to ensure that everything we mention here is actually possible to do successfully.
 
