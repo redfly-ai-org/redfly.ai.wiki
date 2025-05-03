@@ -1,6 +1,6 @@
 Vibe coding can take you a long way. 
 
-However, we assure you that with decades of experience syncing billions of rows for companies like Walmart, FedEx, Nike, DHL, and PepsiCo, we know a thing or two about synchronizing databases and caching, which might take you several million dollars, a large team and decades of work to implement by yourself.
+However, we assure you that with decades of experience syncing billions of rows for companies like Walmart, FedEx, Nike, DHL, and PepsiCo while handling Black Friday & Cyber Monday peaks, we know a thing or two about synchronizing databases and caching, which will take you several million dollars, a large team and decades of work to implement by yourself.
 
 And what you implement will only work for a single project in a single company. Our product is schema-agnostic and can independently evolve over time benefiting everyone who uses our common platform. 
 
