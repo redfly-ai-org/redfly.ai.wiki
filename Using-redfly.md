@@ -6,4 +6,6 @@ This is why we spent many years building enterprise applications to ensure that 
 
 The most important part of an application is the scaffolding - the login page, home page, menu items, etc. — everything that takes the user to where she wants to go. Rendering this can get painfully slow because it has devolved into a complex SQL query behind the scenes, which evaluates what areas the user can access.
 
-This is why we cache that data and evaluate all of that using Redis on our website: [https://transparent.azurewebsites.net](https://transparent.azurewebsites.net)
+No matter how complex your security logic is, it is very easy to evaluate it when everything you need is stored in the cache. The performance and scalability benefits of using the cache instead of the database cannot be understated. 
+
+This is why we cache that data and evaluate all of that using Redis for our management portal: [https://transparent.azurewebsites.net](https://transparent.azurewebsites.net)
