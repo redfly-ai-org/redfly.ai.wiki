@@ -9,3 +9,5 @@ This is why we cache that data and evaluate all of that on the cache for our man
 When all the pages in your application run at hyper-speed off the cache except the few pages that run complex SQL queries or reports, your database has that much more capacity to serve the few pages that do hit it. Users are much more understanding that requesting something that ought to take some time does take time — but everything else is super-fast.
 
 (2) Chances are that you already use caching the good old way. In that case, you can use redfly to keep your cache up to date OR expire the cache when the data changes in the database.
+
+(3) We have had great success in running applications off cached objects rather than SQL queries. 
