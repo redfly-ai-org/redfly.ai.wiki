@@ -6,4 +6,4 @@ redfly.ai is the world's first schema-agnostic caching system. No other company 
 
 redfly.ai lets you synchronize your database with Redis transparently and generate a data access layer that integrates data access code with caching. This open-source repo is intended to make it easy for developers to understand and try out our system.
 
-Welcome to the redfly.ai wiki!
+Thank you for considering redfly.ai
