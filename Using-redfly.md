@@ -6,4 +6,4 @@ No matter how complex your security logic is, it is very easy to evaluate it whe
 
 This is why we cache that data and evaluate all of that on the cache for our management portal: [https://transparent.azurewebsites.net](https://transparent.azurewebsites.net)
 
-When all the pages in your application run at hyper-speed off the cache except the few pages that run complex SQL queries or reports, your database has that much more capacity to serve the few pages that do hit it, and users are much more understanding that only requesting something which aught to take some time, takes time to return results.
+When all the pages in your application run at hyper-speed off the cache except the few pages that run complex SQL queries or reports, your database has that much more capacity to serve the few pages that do hit it. Users are much more understanding that requesting something that ought to take some time does take time — but everything else is super-fast.
