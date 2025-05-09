@@ -14,6 +14,8 @@ As to the rest, you have to try it to know how well it works. We believe you got
 
 ### 2. Can someone ELI5 where this is going to be valuable? If you set up Postgres read replicas, make sure your queries are covered by appropriate indexes, and your hot queries are handled by Postgres from RAM anyway - do you really need a separate Redis cache? I feel like any time I'm going to pull in Redis for a cache, it's going to be for data that I'm not interested in having guaranteed persistency for, like session tokens, and so it'll be for data that I wouldn't be storing in Postgres anyway?
 
+We thought about this too and we spoke to a DBA about this when we were in the Alchemist Accelerator. He has been a DBA since the 1980s. He said that even though the database can use a lot of RAM and it caches data, caching to another system like Redis provides better performance, scalability and reliability . This is also what we found when we tried this for an enterprise use case. We were spending 70% less on the cloud as compared to a database only solution. A very cheap (relatively) instance of Redis was able to handle extremely large loads which would have required a significantly more expensive disk-based database.
+
 You are using Redis for data you are not interested in having guaranteed persistency for because you have not yet encountered a system where large amounts of heavily used data are kept in sync with a cache, and it worked.
 
 Firstly, we encountered this scenario in a company that was already using it for telematics data. It worked well — just only with their database. It has taken us a non-trivial amount of time to build a solution that works better than a custom-built sync solution that only works with a specific database schema.
