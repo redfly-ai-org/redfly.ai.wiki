@@ -59,3 +59,6 @@ If you database really needs to be rebooted so frequently, or crashes so frequen
 
 It is not "our" AES key. You are supposed to change it to a different key for YOUR security before you make a request using the open-source repo.
 
+### 11. You have not open-sourced everything
+
+Yes. This is highly specialized software built over decades of R&D in real projects. We see no reason to open-source the whole thing because it is "too much code" for most developers. It is actively being developed and has significantly evolved into a solution that works better than having a developer hand-write data access and caching code. This is easier to do as a black box. 
