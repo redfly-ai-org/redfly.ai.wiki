@@ -36,6 +36,8 @@ Contact us if you need to purchase a license.
 
 Pricing details are here: https://azuremarketplace.microsoft.com/en-us/marketplace/apps/redfly.redfly-offer-1?tab=Overview
 
+At this time, we would rather work with customers who want to try out the solution and help us build specific features that make this more useful across the industry. 
+
 ### 4, 5, 6, 7 It'd be nice to see documentation of how it works. Is it using a replication channel for Postgres? The write-ahead log? It looks like it does schema introspection and then works off that. How does this work in scenarios where you have multi-master replication? What's the compatibility with popular Postgres extensions like PostGIS?
 
 Refer to database documentation for the specific technology (Google/ ChatGPT):
