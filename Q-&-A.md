@@ -24,7 +24,9 @@ That's why we did not know if we would succeed when we started, but we faced the
 
 We have cached our user and permissions data and evaluated security checks from the cache instead of relying on complex SQL. This is a great use case because users always want fast performance. One of the biggest things slowing down performance is evaluating security when loading a page or figuring out what menu items a user has access to.
 
-We will not recommend caching large amounts of data - as it can get expensive. The best strategy is to cache data which is used very frequently everywhere in the code - which is usually user information, roles, permissions, data within the base tables in your database which are referenced frequently everywhere in your code, etc.
+The best strategy is to cache data which is used very frequently everywhere in the code - which is usually user information, roles, permissions, data within the base tables in your database which are referenced frequently everywhere in your code, etc.
+
+Another note is that the latest version of Redis does support SSDs and it swaps the data between RAM and SSD based on usage. So, technically, if you use Redis Enterprise, you could get away with caching almost all your data.
 
 ### 3. No Pricing information nor an open-source project. I don't know what to do with this product.
 
