@@ -8,7 +8,7 @@ All we can say about our IP is that it has been developed over a long period and
 
 We can say it works reliably because it worked on a project where a large, complex enterprise application with multi-tier security was deployed to production. QA automation tests ensured that we were meeting the needs of very large enterprises from all over the world, including Walmart, FedEx, PepsiCo, Nike, DHL, and many, many others.
 
-We have developed proprietary techniques to ensure the cache remains in sync with the database despite heavy load. We know it can handle millions of requests. 
+We have developed proprietary techniques to ensure the cache remains in sync with the database despite heavy load. We know it can handle millions of requests. No software is perfect. But we know what issues we will encounter, and we have fixed all of them for other databases over a long period of time.  You will not be able to vibe code this one.
 
 As to the rest, you have to try it to know how well it works. We believe you got to try it out, instead of have an endless debate on whether it suits your scenario or not.
 
