@@ -1,0 +1,25 @@
+(1) Since db cache consistency is a complex research space with things like https://readyset.io/ and [https://www.usenix.org/system/files/conference/nsdi13/nsdi13...](https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf) it would be great to hear more specifics about what this is giving up to sidestep all that complexity.
+
+So, many large companies, such as Meta, Google, Microsoft, and others, have done much work in this space. Our product is not intended to compete with or replace products built over time with a dedicated team.
+
+This is intended for most companies that don't have the time, money, or mind space to build a synchronization solution that works at scale—which, again, will only work with their database schema. 
+
+All we can say about our IP is that it has been developed over a long period and built successfully using lessons learned from handling synchronization for billions of rows. 
+
+We can say it works reliably because it worked on a project where a large, complex enterprise application with multi-tier security was deployed to production. QA automation tests ensured that we were meeting the needs of very large enterprises from all over the world, including Walmart, FedEx, PepsiCo, Nike, DHL, and many, many others.
+
+We have developed proprietary techniques to ensure the cache remains in sync with the database despite heavy load. We know it can handle millions of requests. 
+
+As to the rest, you have to try it to know how well it works. 
+
+(2) Can someone ELI5 where this is going to be valuable? If you set up Postgres read replicas, make sure your queries are covered by appropriate indexes, and your hot queries are handled by Postgres from RAM anyway - do you really need a separate Redis cache? I feel like any time I'm going to pull in Redis for a cache, it's going to be for data that I'm not interested in having guaranteed persistency for, like session tokens, and so it'll be for data that I wouldn't be storing in Postgres anyway?
+
+You are using Redis for data you are not interested in having guaranteed persistency for because you have not yet encountered a system where large amounts of heavily used data are kept in sync with a cache, and it worked.
+
+Firstly, we encountered this scenario in a company that was already using it for telematics data. It worked well — just only with their database. It has taken us a non-trivial amount of time to build a solution that works better than a custom-built sync solution that only works with a specific database schema.
+
+That's why we did not know if we would succeed when we started, but we faced the problems and found the solutions. Then, we built a solution from scratch without many issues we encountered in production. 
+
+We have cached our user and permissions data and evaluated security checks from the cache instead of relying on complex SQL. This is a great use case because users always want fast performance. One of the biggest things slowing down performance is evaluating security when loading a page or figuring out what menu items a user has access to.
+
+We will not recommend caching large amounts of data - as it can get expensive. The best strategy is to cache data which is used very frequently everywhere in the code - which is usually user information, roles, permissions, data within the base tables in your database which are referenced frequently everywhere in your code, etc.
