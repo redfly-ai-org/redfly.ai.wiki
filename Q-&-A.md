@@ -10,7 +10,7 @@ We can say it works reliably because it worked on a project where a large, compl
 
 We have developed proprietary techniques to ensure the cache remains in sync with the database despite heavy load. We know it can handle millions of requests. 
 
-As to the rest, you have to try it to know how well it works. 
+As to the rest, you have to try it to know how well it works. We believe you got to try it out, instead of have an endless debate on whether it suits your scenario or not.
 
 ### 2. Can someone ELI5 where this is going to be valuable? If you set up Postgres read replicas, make sure your queries are covered by appropriate indexes, and your hot queries are handled by Postgres from RAM anyway - do you really need a separate Redis cache? I feel like any time I'm going to pull in Redis for a cache, it's going to be for data that I'm not interested in having guaranteed persistency for, like session tokens, and so it'll be for data that I wouldn't be storing in Postgres anyway?
 
