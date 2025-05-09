@@ -1,4 +1,4 @@
-### Since db cache consistency is a complex research space with things like https://readyset.io/ and [https://www.usenix.org/system/files/conference/nsdi13/nsdi13...](https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf) it would be great to hear more specifics about what this is giving up to sidestep all that complexity.
+### 1. Since db cache consistency is a complex research space with things like https://readyset.io/ and [https://www.usenix.org/system/files/conference/nsdi13/nsdi13...](https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf) it would be great to hear more specifics about what this is giving up to sidestep all that complexity.
 
 So, many large companies, such as Meta, Google, Microsoft, and others, have done much work in this space. Our product is not intended to compete with or replace products built over time with a dedicated team.
 
@@ -12,7 +12,7 @@ We have developed proprietary techniques to ensure the cache remains in sync wit
 
 As to the rest, you have to try it to know how well it works. 
 
-**Can someone ELI5 where this is going to be valuable? If you set up Postgres read replicas, make sure your queries are covered by appropriate indexes, and your hot queries are handled by Postgres from RAM anyway - do you really need a separate Redis cache? I feel like any time I'm going to pull in Redis for a cache, it's going to be for data that I'm not interested in having guaranteed persistency for, like session tokens, and so it'll be for data that I wouldn't be storing in Postgres anyway?**
+### 2. Can someone ELI5 where this is going to be valuable? If you set up Postgres read replicas, make sure your queries are covered by appropriate indexes, and your hot queries are handled by Postgres from RAM anyway - do you really need a separate Redis cache? I feel like any time I'm going to pull in Redis for a cache, it's going to be for data that I'm not interested in having guaranteed persistency for, like session tokens, and so it'll be for data that I wouldn't be storing in Postgres anyway?
 
 You are using Redis for data you are not interested in having guaranteed persistency for because you have not yet encountered a system where large amounts of heavily used data are kept in sync with a cache, and it worked.
 
@@ -24,39 +24,35 @@ We have cached our user and permissions data and evaluated security checks from 
 
 We will not recommend caching large amounts of data - as it can get expensive. The best strategy is to cache data which is used very frequently everywhere in the code - which is usually user information, roles, permissions, data within the base tables in your database which are referenced frequently everywhere in your code, etc.
 
-**No Pricing information nor an open-source project. I don't know what to do with this product.**
+### 3. No Pricing information nor an open-source project. I don't know what to do with this product.
 
 You can use the open-source repo and evaluate against your Postgres, MongoDB or SQL Server as long as you want to.
 Contact us if you need to purchase a license.
 Pricing details are here: https://azuremarketplace.microsoft.com/en-us/marketplace/apps/redfly.redfly-offer-1?tab=Overview
 
-**It'd be nice to see documentation of how it works.** 
+### 4. It'd be nice to see documentation of how it works.
+### 5. Is it using a replication channel for Postgres? The write-ahead log? It looks like it does schema introspection and then works off that.
+### 6. How does this work in scenarios where you have multi-master replication?
+### 7. What's the compatibility with popular Postgres extensions like PostGIS?
 
-Please feel free to develop the solution by yourself to learn how to build a system like this.
-
-**Is it using a replication channel for Postgres? The write-ahead log? It looks like it does schema introspection and then works off that. **
-
-This uses Postgres Logical Replication.
-
-**How does it handle schema changes? **
-
-You would have to restart the service to be able to handle a schema change.
-
-**How does this work in scenarios where you have multi-master replication?** 
-
-Refer to documentation for the specific database technology:
+Refer to database documentation for the specific technology (Google/ ChatGPT):
 
 (1) SQL Server - Change Tracking
 (2) Postgres - Logical Replication
 (3) MongoDB - Change Streams
 
-**What's the compatibility with popular Postgres extensions like PostGIS?** 
+### 8. How does it handle schema changes?
 
-Refer to documentation for the specific database technology:
+This is not a problem for a service that syncs from the database to Redis key-value pairs.
 
-(1) SQL Server - Change Tracking
-(2) Postgres - Logical Replication
-(3) MongoDB - Change Streams
+For our SQL Server implementation, a service restart is needed. It used to handle this dynamically, but we removed it because it was rarely used in production. People usually re-deploy everything with a DB schema. That entails a service restart.
 
-What happens if the database is rebooted or crashes?
+### 9. What happens if the database is rebooted or crashes?
+
+This was never an issue, even when we were targeting a very busy e-commerce system handling Black Friday/ Cyber Monday load. 
+If you database really needs to be rebooted so frequently, or crashes so frequently, it should not be a big deal to also reboot our sync service along with it.
+
+### 10. Did you really mean to leave your AES key in the code in RedflyEncryptionKeys?
+
+It is not "our" AES key. You are supposed to change it to a different key for YOUR security before you make a request using the open-source repo.
 
