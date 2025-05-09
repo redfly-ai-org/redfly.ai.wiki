@@ -1,4 +1,4 @@
-**Since db cache consistency is a complex research space with things like https://readyset.io/ and [https://www.usenix.org/system/files/conference/nsdi13/nsdi13...](https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf) it would be great to hear more specifics about what this is giving up to sidestep all that complexity.**
+### Since db cache consistency is a complex research space with things like https://readyset.io/ and [https://www.usenix.org/system/files/conference/nsdi13/nsdi13...](https://www.usenix.org/system/files/conference/nsdi13/nsdi13-final170_update.pdf) it would be great to hear more specifics about what this is giving up to sidestep all that complexity.
 
 So, many large companies, such as Meta, Google, Microsoft, and others, have done much work in this space. Our product is not intended to compete with or replace products built over time with a dedicated team.
 
