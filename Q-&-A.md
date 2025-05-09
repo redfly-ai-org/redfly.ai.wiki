@@ -29,7 +29,9 @@ We will not recommend caching large amounts of data - as it can get expensive. T
 ### 3. No Pricing information nor an open-source project. I don't know what to do with this product.
 
 You can use the open-source repo and evaluate against your Postgres, MongoDB or SQL Server as long as you want to.
+
 Contact us if you need to purchase a license.
+
 Pricing details are here: https://azuremarketplace.microsoft.com/en-us/marketplace/apps/redfly.redfly-offer-1?tab=Overview
 
 ### 4. It'd be nice to see documentation of how it works.
