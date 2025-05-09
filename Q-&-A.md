@@ -34,15 +34,14 @@ Contact us if you need to purchase a license.
 
 Pricing details are here: https://azuremarketplace.microsoft.com/en-us/marketplace/apps/redfly.redfly-offer-1?tab=Overview
 
-### 4. It'd be nice to see documentation of how it works.
-### 5. Is it using a replication channel for Postgres? The write-ahead log? It looks like it does schema introspection and then works off that.
-### 6. How does this work in scenarios where you have multi-master replication?
-### 7. What's the compatibility with popular Postgres extensions like PostGIS?
+### 4, 5, 6, 7 It'd be nice to see documentation of how it works. Is it using a replication channel for Postgres? The write-ahead log? It looks like it does schema introspection and then works off that. How does this work in scenarios where you have multi-master replication? What's the compatibility with popular Postgres extensions like PostGIS?
 
 Refer to database documentation for the specific technology (Google/ ChatGPT):
 
 (1) SQL Server - Change Tracking
+
 (2) Postgres - Logical Replication
+
 (3) MongoDB - Change Streams
 
 ### 8. How does it handle schema changes?
