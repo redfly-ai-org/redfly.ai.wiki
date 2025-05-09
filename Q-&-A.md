@@ -48,7 +48,7 @@ Refer to database documentation for the specific technology (Google/ ChatGPT):
 
 This is not a problem for a service that syncs from the database to Redis key-value pairs.
 
-For our SQL Server implementation, a service restart is needed. It used to handle this dynamically, but we removed it because it was rarely used in production. People usually re-deploy everything with a DB schema. That entails a service restart.
+For our SQL Server implementation, a service restart is needed. It used to handle this, but we removed that feature because it was rarely used in production. People usually re-deploy everything with a DB schema. That entails a service restart.
 
 ### 9. What happens if the database is rebooted or crashes?
 
