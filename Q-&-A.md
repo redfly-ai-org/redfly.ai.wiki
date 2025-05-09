@@ -63,4 +63,4 @@ It is not "our" AES key. You are supposed to change it to a different key for YO
 
 ### 11. You have not open-sourced everything
 
-Yes. This is highly specialized software built over decades of R&D in real projects. We see no reason to open-source the whole thing because it is "too much code" for most developers. It is actively being developed and has significantly evolved into a solution that works better than having a developer hand-write data access and caching code. This is easier to do as a black box. 
+Yes. This is highly specialized software built over decades of R&D in real projects. We see no reason to open-source the whole thing because it is "too much code" for most developers. This would not be of much use other than for the handful of people who have experience building such solutions. We have spoken with many who have tried and failed before us. Our product is actively being developed and has significantly evolved into a solution that works better than having a developer hand-write data access and caching code. This is easier to do as a black box. 
