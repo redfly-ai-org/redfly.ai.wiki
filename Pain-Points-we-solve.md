@@ -52,3 +52,16 @@ This is a list of pain points we solve taken from actual customer interviews. Th
 
 * If you use Spring Boot, it's easy enough to delegate to a secondary L2 cache with Redis or something else that will go in between. Your solution is more than that. 
 
+* In Blockchain, the go-between layer of trying to read the ledger and understanding what our last events are which were recorded in some relational database and synchronizing these two pieces is another great use case for this product.
+
+* We use Redis almost on every app that we write. It is on the high transactional ones where we start to run into challenges.
+
+* The industry struggles with legacy applications where a lot of code change is needed to introduce caching. Sometimes it can take a week, sometimes a month. It would be great to have a proxy layer which can be introduced to access the cache transparently.
+
+* Redis does not work when we need to join two datasets (redfly does)
+
+* The capability to expire the cache via notification service is something most companies are looking for. The ability to refresh the record without TTL and expiration is very useful.
+
+* Seamless caching without the need for code change.
+
+
