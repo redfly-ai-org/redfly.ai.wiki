@@ -14,7 +14,13 @@ As to the rest, you have to try it to know how well it works. We believe you got
 
 ### 2. Can someone ELI5 where this is going to be valuable? If you set up Postgres read replicas, make sure your queries are covered by appropriate indexes, and your hot queries are handled by Postgres from RAM anyway - do you really need a separate Redis cache? I feel like any time I'm going to pull in Redis for a cache, it's going to be for data that I'm not interested in having guaranteed persistency for, like session tokens, and so it'll be for data that I wouldn't be storing in Postgres anyway?
 
-We thought about this too and we spoke to a DBA about this when we were in the Alchemist Accelerator. He has been a DBA since the 1980s. He said that even though the database can use a lot of RAM and it caches data, caching to another system like Redis provides better performance, scalability and reliability . This is also what we found when we tried this for an enterprise use case. We were spending 70% less on the cloud as compared to a database only solution. A very cheap (relatively) instance of Redis was able to handle extremely large loads which would have required a significantly more expensive disk-based database.
+We thought about this too and we spoke to a DBA about this when we were in the Alchemist Accelerator. He has been a DBA since the 1980s. He said that even though the database can use a lot of RAM and it caches data, caching to another system like Redis provides better performance, scalability and reliability. These are some of the things he mentioned:
+
+* Databases are fairly effective in taking a one time hit for a query and caching for subsequent calls. However, it does not work very well for transactional data.
+* Cursor based logic is not cached
+* Certain subqueries may end up running as if it is a cursor. The optimizer chooses to change the query path and it still does row-by-row processing in many cases.
+
+This is also what we found when we tried this for an enterprise use case. We were spending 70% less on the cloud as compared to a database only solution. A very cheap (relatively) instance of Redis was able to handle extremely large loads which would have required a significantly more expensive disk-based database.
 
 You are using Redis for data you are not interested in having guaranteed persistency for because you have not yet encountered a system where large amounts of heavily used data are kept in sync with a cache, and it worked.
 
