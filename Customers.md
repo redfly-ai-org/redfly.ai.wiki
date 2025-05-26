@@ -4,6 +4,7 @@ Federated Investors, Liberty Mutual, Prudential, Citigroup, John Hancock, Guardi
 
 Walmart, DHL, Louis Vuitton, Toyota, Siemens, Maersk, UPS, Brother, The Home Depot, Penguin Random House, Sams's Club, Adidas, Pepsico
 
+<center>
 "<i>Everyone loves the app.</i>"
 
 "<i>The cost per customer is excellent.</i>"
@@ -11,3 +12,4 @@ Walmart, DHL, Louis Vuitton, Toyota, Siemens, Maersk, UPS, Brother, The Home Dep
 "<i>The first demo did not feel like a prototype. It felt like you had been working on it for years.</i>"
 
 "<i>Once you do it, it just works. We never have problems afterward.</i>"
+</center>
