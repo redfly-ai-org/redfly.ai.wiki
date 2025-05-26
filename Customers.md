@@ -11,3 +11,5 @@ Walmart, DHL, Louis Vuitton, Toyota, Siemens, Maersk, UPS, Brother, The Home Dep
 "<i>The first demo did not feel like a prototype. It felt like you had been working on it for years.</i>"
 
 "<i>Once you do it, it just works. We never have problems afterward.</i>"
+
+Talk is cheap. Try out the repo to fully understand our capabilities.
