@@ -1,10 +1,10 @@
 Here are some of the advantages of using a caching system like ours. These words are from our customers:
 
-* Redis is used to share cache when there are so many active users that multiple web servers come into play
+* redfly is used to share cache when there are so many active users that multiple web servers come into play
 
 *  Without a distributed cache, when a deployment is done, each server would hammer the database
 
-* Redis comes to mind for a CTO because it is what gives you scalability. Sometimes you have to prove it - just saying you are scalable is not adequate.
+* redfly comes to mind for a CTO because it is what gives you scalability. Sometimes you have to prove it - just saying you are scalable is not adequate.
 
 * A transparent cache would save the money spent on code maintenance. The extra time gained would be used to build the core product instead of inventing the cache layer.
 
@@ -18,13 +18,13 @@ Here are some of the advantages of using a caching system like ours. These words
 
 * This can help me by making database storage potentially cheaper. Because, I could have one fixed cost server, with no variable Disk IO costs. This is cheaper than databases with read replicas or bigger/ more nodes.
 
-* Redis solves the problem of reactive UI apps very well.
+* redfly solves the problem of reactive UI apps very well.
 
-* Redis provides the ability to stay < 200 ms when loading a page.
+* redfly provides the ability to stay < 200 ms when loading a page.
 
 * I would spend the extra saved time on tailoring the cache strategy rather than developing the page itself (manually implementing the caching).
 
-* Redis solves the problem of repeated access to an endpoint by not hitting the database for it everytime.
+* redfly solves the problem of repeated access to an endpoint by not hitting the database for it everytime.
 
 * If Power BI can be accelerated with caching, we won't have to worry about day-to-day operations. We can spend more time in Business Intelligence & Analytics. Everyone is asking us for AI. It's hard to do when we currently spend 2-3 hours everyday on operations.
 
